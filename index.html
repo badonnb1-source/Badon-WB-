@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClickWork - Earn Money Online</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#f2f2f2;color:#222}
+header{background:#6a00ff;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:22px} header p{margin:2px;font-size:13px;opacity:.9}
+.balance{background:#fff;margin:15px;padding:15px;border-radius:15px;text-align:center;box-shadow:0 2px 10px #0001}
+.balance b{font-size:32px;color:#6a00ff}
+.tabs{display:flex;gap:8px;padding:0 15px} .tabs button{flex:1;padding:11px;border:0;border-radius:10px;background:#ddd;font-weight:bold}
+.tabs button.active{background:#6a00ff;color:#fff}
+.card{background:#fff;margin:12px 15px;padding:14px;border-radius:14px;box-shadow:0 2px 8px #0001}
+.card h3{margin:0 0 5px} .card p{margin:0;color:#666;font-size:13px}
+.card button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#00c853;color:#fff;font-weight:bold;font-size:15px}
+.card button:disabled{background:#ccc}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;background:#6a00ff;color:#fff;font-weight:bold;font-size:16px}
+.admin{background:#111;color:#fff;padding:15px;border-radius:15px;margin:12px 15px}
+.admin h2{margin:0 0 10px;color:#ffcc00}
+.small{font-size:12px;color:#888;text-align:center;padding:10px}
+.lang{position:fixed;bottom:15px;right:15px;background:#111;color:#fff;border:0;padding:10px 14px;border-radius:20px}
+.hidden{display:none}
+table{width:100%;font-size:13px;border-collapse:collapse} td,th{border-bottom:1px solid #ddd;padding:7px;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>💜 ClickWork</h1>
+<p id="subtitle">Work • Earn • Withdraw - International</p>
+</header>
+
+<!-- LOGIN -->
+<div id="loginPage">
+<div class="card">
+<h2>Welcome to ClickWork 🌍</h2>
+<p>Login to start earning. New user? Just enter name & start.</p>
+<input id="uname" placeholder="Your Name">
+<input id="uemail" placeholder="Email">
+<select id="country">
+<option>Bangladesh 🇧🇩</option><option>India 🇮🇳</option><option>Pakistan 🇵🇰</option><option>USA 🇺🇸</option><option>UK 🇬🇧</option><option>UAE 🇦🇪</option><option>Saudi Arabia 🇸🇦</option><option>Other 🌍</option>
+</select>
+<button class="btn" onclick="login()">Login / Register</button>
+<p style="font-size:12px;text-align:center;margin-top:10px">Admin? <a href="#" onclick="showAdminLogin()">Admin Login</a></p>
+</div>
+<div class="card"><h3>How it works?</h3><p>1. Complete Tasks<br>2. Earn $0.05 - $1 per task<br>3. Withdraw via bKash / Nagad / PayPal / Binance<br>4. Minimum Withdraw $5</p></div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="adminLogin" class="hidden">
+<div class="card">
+<h2>🔐 Admin Panel Login</h2>
+<p style="color:red;font-size:13px">Only Owner Can Login</p>
+<input id="adminEmail" placeholder="Admin Email" value="admin@clickwork.com">
+<input id="adminPass" type="password" placeholder="Admin Password" value="admin123">
+<button class="btn" onclick="adminLogin()">Login as Admin</button>
+<button class="btn" style="background:#888;margin-top:8px" onclick="backHome()">Back</button>
+</div>
+</div>
+
+<!-- USER APP -->
+<div id="appPage" class="hidden">
+<div class="balance">
+<div>💰 Your Balance</div><b id="bal">$0.00</b><div id="userInfo" style="font-size:13px;color:#666"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="background:#00c853" onclick="showTab('tasks')">Tasks</button><button class="btn" style="background:#ff9800" onclick="showTab('withdraw')">Withdraw</button></div>
+</div>
+<div class="tabs">
+<button id="tab-tasks" class="active" onclick="showTab('tasks')">📋 Tasks</button>
+<button id="tab-withdraw" onclick="showTab('withdraw')">💸 Withdraw</button>
+<button id="tab-history" onclick="showTab('history')">📜 History</button>
+<button onclick="logout()">🚪 Logout</button>
+</div>
+<div id="sec-tasks"></div>
+<div id="sec-withdraw" class="hidden">
+<div class="card"><h3>Withdraw Request</h3><p>Min $5 - Max $500. Admin will approve in 24h.</p>
+<select id="payMethod"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>PayPal</option><option>Binance</option><option>Payoneer</option></select>
+<input id="payNumber" placeholder="Payment Number / Wallet Address">
+<input id="payAmount" type="number" placeholder="Amount $ e.g 10">
+<button class="btn" onclick="withdraw()">Submit Withdraw Request</button>
+</div>
+</div>
+<div id="sec-history" class="hidden"><div class="card" id="historyBox"></div></div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPage" class="hidden">
+<div class="admin"><h2>👑 Admin Panel - Owner Only</h2><p>Total Users: <b id="aUsers">0</b> | Total Withdraw Requests: <b id="aWith">0</b> | Total Payout: <b id="aPay">$0</b></p>
+<button class="btn" style="background:#ffcc00;color:#000" onclick="addTaskPrompt()">+ Add New Task</button>
+</div>
+<div class="card"><h3>📋 Manage Tasks</h3><div id="adminTasks"></div></div>
+<div class="card"><h3>💸 Withdraw Requests</h3><div id="adminWithdraw"></div></div>
+<div class="card"><h3>👥 All Users</h3><div id="adminUsers"></div></div>
+<button class="btn" style="background:#888;margin:15px;width:calc(100% - 30px)" onclick="logout()">Logout Admin</button>
+</div>
+
+<p class="small">ClickWork © 2026 - International Micro Task Platform<br>Made for Global Users</p>
+<button class="lang" onclick="toggleLang()">🌍 BN / EN</button>
+
+<script>
+let lang='en';
+let user=null;
+let tasks = JSON.parse(localStorage.getItem('cw_tasks')) || [
+{title:"👍 Like Facebook Page",desc:"Like & Follow our page, screenshot submit",reward:0.10},
+{title:"▶️ Watch YouTube Video 1 Min",desc:"Watch full video & subscribe",reward:0.15},
+{title:"📱 Install App & Open",desc:"Install app from Play Store",reward:0.50},
+{title:"📝 Sign Up Task",desc:"Sign up with email on partner site",reward:0.30},
+{title:"⭐ Play Store Review",desc:"Give 5 star review",reward:0.20},
+{title:"🔗 Share Link in 3 Groups",desc:"Share our link in Facebook groups",reward:0.25},
+{title:"👀 Visit Website 2 Min",desc:"Visit website & stay 2 minutes",reward:0.08},
+{title:"📸 Follow Instagram",desc:"Follow & Like 3 posts",reward:0.12},
+];
+let withdraws = JSON.parse(localStorage.getItem('cw_with')) || [];
+let users = JSON.parse(localStorage.getItem('cw_users')) || [];
+function save(){localStorage.setItem('cw_tasks',JSON.stringify(tasks));localStorage.setItem('cw_with',JSON.stringify(withdraws));localStorage.setItem('cw_users',JSON.stringify(users));}
+function login(){
+let n=document.getElementById('uname').value, e=document.getElementById('uemail').value, c=document.getElementById('country').value;
+if(!n||!e){alert('Please enter Name & Email');return;}
+user={name:n,email:e,country:c,balance:0,history:[]};
+let ex=users.find(u=>u.email==e); if(ex){user=ex;} else {users.push(user); save();}
+showApp();
+}
+function showApp(){
+document.getElementById('loginPage').classList.add('hidden');
+document.getElementById('adminLogin').classList.add('hidden');
+document.getElementById('adminPage').classList.add('hidden');
+document.getElementById('appPage').classList.remove('hidden');
+renderTasks();
+}
+function renderTasks(){
+document.getElementById('bal').innerText="$"+user.balance.toFixed(2);
+document.getElementById('userInfo').innerText=user.name+" • "+user.country+" • "+user.email;
+let h=tasks.map((t,i)=>`<div class="card"><h3>${t.title}</h3><p>${t.desc}</p><p style="color:#6a00ff;font-weight:bold;margin-top:5px">Reward: $${t.reward}</p><button onclick="doTask(${i})">Start Task & Earn</button></div>`).join('');
+document.getElementById('sec-tasks').innerHTML=h;
+document.getElementById('historyBox').innerHTML=user.history.length?user.history.map(x=>`<p>${x}</p>`).join(''):'No history yet';
+}
+function doTask(i){
+let t=tasks[i];
+if(confirm("Complete this task?\n"+t.title+"\nYou will earn $"+t.reward)){
+user.balance+=t.reward; user.history.push("Earned $"+t.reward+" - "+t.title+" - "+new Date().toLocaleString());
+let idx=users.findIndex(u=>u.email==user.email); users[idx]=user; save(); renderTasks(); alert("✅ Task Completed! $"+t.reward+" Added!");
+}
+}
+function withdraw(){
+let m=document.getElementById('payMethod').value, num=document.getElementById('payNumber').value, amt=parseFloat(document.getElementById('payAmount').value);
+if(!num||!amt){alert('Fill all');return;} if(amt<5){alert('Minimum $5');return;} if(amt>user.balance){alert('Not enough balance');return;}
+user.balance-=amt; user.history.push("Withdraw Request $"+amt+" via "+m+" - Pending");
+withdraws.push({user:user.name,email:user.email,method:m,number:num,amount:amt,status:"Pending",date:new Date().toLocaleString()});
+let idx=users.findIndex(u=>u.email==user.email); users[idx]=user; save(); renderTasks(); alert("Withdraw Request Sent! Admin will approve.");
+}
+function showTab(t){
+['tasks','withdraw','history'].forEach(x=>{document.getElementById('sec-'+x).classList.add('hidden');document.getElementById('tab-'+x).classList.remove('active');});
+document.getElementById('sec-'+t).classList.remove('hidden');document.getElementById('tab-'+t).classList.add('active');
+}
+function showAdminLogin(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('adminLogin').classList.remove('hidden');}
+function backHome(){document.getElementById('adminLogin').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');}
+function adminLogin(){
+let e=document.getElementById('adminEmail').value, p=document.getElementById('adminPass').value;
+if(e=="admin@clickwork.com" && p=="admin123"){document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminPage').classList.remove('hidden');renderAdmin();}
+else alert("Wrong Admin Login! Only Owner Allowed");
+}
+function renderAdmin(){
+document.getElementById('aUsers').innerText=users.length;
+document.getElementById('aWith').innerText=withdraws.length;
+document.getElementById('aPay').innerText="$"+withdraws.filter(w=>w.status=="Paid").reduce((a,b)=>a+b.amount,0).toFixed(2);
+document.getElementById('adminTasks').innerHTML=tasks.map((t,i)=>`<p>${t.title} - $${t.reward} <button onclick="delTask(${i})" style="background:red;color:#fff;border:0;border-radius:5px;padding:3px 8px">Delete</button></p>`).join('');
+document.getElementById('adminWithdraw').innerHTML=withdraws.length?withdraws.map((w,i)=>`<table><tr><td>${w.user}<br>${w.email}<br>${w.method}: ${w.number}<br>Amount: $${w.amount}<br>Status: ${w.status}</td><td><button onclick="approveWith(${i})" style="background:green;color:#fff;border:0;padding:6px;border-radius:6px">Approve / Paid</button><br><br><button onclick="rejectWith(${i})" style="background:red;color:#fff;border:0;padding:6px;border-radius:6px">Reject</button></td></tr></table>`).join(''):'No withdraw requests';
+document.getElementById('adminUsers').innerHTML=users.length?users.map(u=>`<p>${u.name} - ${u.email} - ${u.country} - Balance $${u.balance.toFixed(2)}</p>`).join(''):'No users yet';
+}
+function addTaskPrompt(){
+let t=prompt("Task Title:"); let d=prompt("Task Description:"); let r=parseFloat(prompt("Reward $ e.g 0.20:"));
+if(t&&r){tasks.push({title:t,desc:d,reward:r}); save(); renderAdmin(); alert("Task Added!");}
+}
+function delTask(i){tasks.splice(i,1);save();renderAdmin();}
+function approveWith(i){withdraws[i].status="Paid";save();renderAdmin();alert("Paid!");}
+function rejectWith(i){withdraws[i].status="Rejected";let u=users.find(x=>x.email==withdraws[i].email); if(u){u.balance+=withdraws[i].amount;} save();renderAdmin();}
+function logout(){location.reload();}
+function toggleLang(){
+if(lang=='en'){lang='bn';document.getElementById('subtitle').innerText="কাজ করুন • আয় করুন • উইথড্র করুন - ইন্টারন্যাশনাল";alert("বাংলা মোড অন!");}
+else{lang='en';document.getElementById('subtitle').innerText="Work • Earn • Withdraw - International";alert("English Mode On!");}
+}
+</script>
+</body>
+</html>
