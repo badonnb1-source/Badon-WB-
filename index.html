@@ -48,4 +48,27 @@ button.btn-telegram{background:#0088cc}
 .badge-rejected{background:#fecaca;color:#991b1b;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold}
 .leader-row{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:12px;border-radius:8px;border:1px solid #eee;margin-top:8px}
 .rank{width:30px;height:30px;border-radius:50%;background:#2a5298;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px}
-.rank-1{background:#f59e0b}.rank-2{background:#
+.rank-1{background:#f59e0b}.rank-2{background:#9ca3af}.rank-3{background:#b45309}
+.pay-item{background:#fff;padding:12px;border-radius:8px;border:1px solid #eee;margin-top:8px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="app-container">
+<div class="header">
+<div class="top-row"><div class="logo">💰 Global Cash Rewards</div><button id="bellBtn" class="bell hidden" onclick="toggleNotif()">🔔<span class="bell-dot" id="bellDot"></span></button></div>
+<div id="newsTicker" class="news-ticker hidden"><span id="newsText">🔴 LIVE • Loading latest news...</span></div>
+<div id="user-header-info" class="hidden"><p id="user-email-display" style="font-size:13px;opacity:.9;text-align:center"></p><div class="balance-card"><span style="font-size:13px">Your Current Balance</span><div class="balance-amount">$<span id="user-balance">0.00</span></div></div></div>
+<div id="notifPanel" class="notif-panel hidden"><div style="display:flex;justify-content:space-between;align-items:center"><h3>🔔 Notifications</h3><button onclick="toggleNotif()" style="width:auto;background:#eee;color:#333;padding:5px 10px;margin:0">X</button></div><div id="notifList"></div><button onclick="enablePush()" style="background:#10b981">Enable Push Notifications</button></div>
+</div>
+
+<div id="auth-section" class="section">
+<div class="card"><h3 id="auth-title">Create New Account</h3>
+<p style="font-size:13px;color:#666">Welcome! Please create an account to continue. 1 Device = 1 Account for Registration. Login can be done from any device.</p>
+<input type="text" id="name-input" placeholder="Your Full Name">
+<input type="email" id="email-input" placeholder="Email Address">
+<input type="password" id="password-input" placeholder="Password (Min 6 Characters)">
+<input type="text" id="ref-input" placeholder="Referral Code (Optional)">
+<div id="errBox" class="err-box"></div><div id="okBox" class="ok-box"></div>
+<button id="auth-submit-btn" onclick="handleAuth()">Register</button>
+<p style="text-align:center;margin-top:12px;font-size:14px"><span id="auth-toggle-text">Already have an account?</span> <a href="#" onclick="toggleAuthMode()" style="color:#2a5298;font-weight:bold">Login</a></p></div>
+<div class="lock-msg">🔒 Locked - Please Register or
